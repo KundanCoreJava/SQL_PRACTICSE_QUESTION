@@ -1,0 +1,205 @@
+--CREATE TABLE EMP222
+--(
+--EMPID INT,
+--ENAME VARCHAR(10),
+--STATE CHAR(2)
+--);
+
+--INSERT INTO EMP222 VALUES
+--(1, 'SURYA',    'AP'),
+--(2, 'KIRAN',    'TS'),
+--(3, 'KAVYA',    'TS'),
+--(4, 'ADITYA',   'MP'),
+--(5, 'ANUSHKA',  'AP'),
+--(6, 'PALLAVI',  'MH'),
+--(7, 'GOWTHAM',  'AP'),
+--(8, 'SUBBARAO', 'AP');
+
+
+
+--CREATE TABLE EMP333
+--(
+--EMPID  INT,
+--ENAME  VARCHAR(10),
+--GENDER CHAR,
+--STATE  CHAR(2)
+--);
+
+--INSERT INTO EMP333 VALUES
+--(1, 'SURYA',    'M', 'AP'),
+--(2, 'KAVYA',    'F', 'TS'),
+--(3, 'KIRAN',    'M', 'TS'),
+--(4, 'GOWTHAM',  'M', 'AP'),
+--(5, 'PALLAVI',  'F', 'AP'),
+--(6, 'SUBBARAO', 'M', 'AP'),
+--(7, 'ANUSHKA',  'F', 'AP'),
+--(8, 'MURALI',   'M', 'TS');
+
+
+
+--CREATE TABLE EMP111
+--(
+--EMPNO INT,
+--ENAME VARCHAR(10)
+--);
+
+--INSERT INTO EMP111 VALUES(1, 'SURYA'),(2, 'ANUSHKA'),(3, 'ANUSHKA'),(4, 'GOWTHAM'),
+--(5, 'SURYA'),(6, 'SATYA');
+
+
+
+--CREATE TABLE USERS
+--(
+--ID    INT,
+--EMAIL VARCHAR(20)
+--);
+
+--INSERT INTO USERS VALUES
+--(1, 'surya@gmail.com'),
+--(2, 'anushka@gmail.com'),
+--(3, 'anushka@gmail.com'),
+--(4, 'gowtham@gmail.com'),
+--(5, 'surya@gmail.com'),
+--(6, 'satya@gmail.com');
+
+
+
+--CREATE TABLE TEST
+--(
+--DEPTNO INT
+--);
+
+--INSERT INTO TEST VALUES(10),(10),(10),(20),(20),(20),(30),(30),(40),(50);
+
+
+
+--CREATE TABLE EMP444
+--(
+--ID        INT,
+--FIRSTNAME VARCHAR(10),
+--LASTNAME  VARCHAR(10),
+--AGE INT
+--);
+
+--INSERT INTO EMP444 VALUES
+--(1,'John',  'Smith',    20),
+--(2,'Jenny', 'Richards', 28),
+--(3,'Alice', 'Smith',    15),
+--(4,'Noah',  'Fritz',    30),
+--(5,'Mark',  'Smith',    12);
+
+
+
+--CREATE TABLE TERRITORY 
+--(
+--TERRITORYID          INT,
+--TERRITORYDESCRIPTION VARCHAR(20),
+--REGIONID             INT
+--);
+
+--INSERT INTO TERRITORY VALUES 
+--(01581, 'Westboro',   1),
+--(01730, 'Bedford',    1),
+--(01833, 'Georgetown', 4),
+--(02116, 'Boston',     4),
+--(02139, 'Cambridge',  2),
+--(02184, 'Braintree',  2),
+--(02903, 'Providence', 1),
+--(03049, 'Hollis',     3),
+--(03801, 'Portsmouth', 3),
+--(06897, 'Wilton',     2);
+
+SELECT DEPTNO ,COUNT(*) AS TOATL_EMP  FROM EMP
+GROUP BY DEPTNO 
+
+
+SELECT JOB ,COUNT(*) AS TOTAL_EMP FROM EMP
+GROUP BY JOB
+
+SELECT DEPTNO,
+    MIN(SAL) AS MINIMUM_SAL,
+    MAX(SAL) AS MAXIMUM_SAL
+    FROM EMP
+    GROUP BY DEPTNO
+    SELECT STATE, COUNT(*) AS TOTAOL_EMP FROM EMP222
+    GROUP BY STATE
+  
+    SELECT STATE,GENDER, COUNT(*) AS NO_OF_EMPLOYEES  FROM EMP333
+    GROUP BY STATE,GENDER
+   
+   SELECT DEPTNO,JOB, COUNT(*) AS TOTAL_EMP FROM EMP
+   GROUP BY DEPTNO,JOB
+
+    SELECT DEPTNO, AVG(SAL)AS TOTAL_AVG_SAL FROM EMP
+    GROUP BY DEPTNO
+
+
+     SELECT DEPTNO,
+       COUNT(*) AS NUMBER_OF_EMPLOYEES,
+       SUM(SAL) AS TOTAL_SALARY,
+       AVG(SAL) AS AVERAGE_SALARY,
+       MAX(SAL) AS MAXIMUM_SALARY,
+       MIN(SAL) AS MINIMUM_SALARY
+       FROM EMP
+       GROUP BY DEPTNO;
+
+       SELECT DEPTNO, COUNT(*) AS NUMBER_OF_EMPLOYEES
+       FROM EMP
+       GROUP BY DEPTNO
+       HAVING COUNT(*) > 3;
+       
+
+       SELECT STATE ,COUNT(*) AS TOTAL_EMP
+       FROM EMP222
+       GROUP BY STATE
+       HAVING COUNT(*) >3;
+
+       SELECT DEPTNO , SUM(SAL) AS TOTAL_SAL FROM EMP
+       GROUP BY DEPTNO 
+       HAVING SUM(SAL) > 9000
+
+       SELECT DEPTNO, AVG(SAL) AS TOTAL_AVG_SAL
+       FROM EMP
+       GROUP BY DEPTNO
+       HAVING AVG(SAL) > 2000
+
+        SELECT * FROM EMP111
+       
+        SELECT ENAME, COUNT(*) FROM EMP111
+        GROUP BY ENAME
+        HAVING COUNT(*)>1
+
+        SELECT * FROM USERS
+
+        SELECT EMAIL, COUNT(*)AS DUPLICATE_COUNT FROM USERS
+        GROUP BY EMAIL
+        HAVING COUNT(*)>1
+
+        SELECT year (HIREDATE), COUNT(*) AS YEAR
+        FROM EMP
+        GROUP BY HIREDATE
+        HAVING COUNT(*) >1
+
+
+        SELECT * FROM EMP444
+
+        SELECT LASTNAME ,SUM(AGE) AS TOTAL_AGE FROM EMP444
+        WHERE LASTNAME = 'SMITH'
+        GROUP BY LASTNAME
+        
+
+
+        SELECT * FROM TERRITORY 
+
+        SELECT REGIONID, COUNT(*) AS TOTAL_REGION FROM TERRITORY 
+        GROUP BY REGIONID
+
+         select * from emp
+         SELECT DEPTNO, SUM(SAL) AS TOTAL_EMP_SAL FROM EMP
+         GROUP BY DEPTNO
+         HAVING DEPTNO IN (10,30)
+
+         SELECT DEPTNO, SUM(SAL) AS TOTAL_EMP_SAL FROM EMP
+         WHERE DEPTNO IN(10,30)
+         GROUP BY DEPTNO
+         
