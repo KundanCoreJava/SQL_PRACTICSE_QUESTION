@@ -1,0 +1,236 @@
+--CREATE TABLE STUDENT
+--(
+--    STUDENT_ID INT PRIMARY KEY,
+--    STUDENT_NAME VARCHAR(10)
+--);
+
+--INSERT INTO STUDENT VALUES
+--(1, 'SURYA'),
+--(2, 'GOWTHAM'),
+--(3, 'ANUSHKA'),
+--(4, 'KIRAN'),
+--(5, 'KAVYA PAPA'),
+--(6, 'SHREYAS'),
+--(7, 'RADHIKA'),
+--(8, 'PREETI'),
+--(9, 'NITISH'),
+--(10,'ABHISHEK');
+
+
+
+--CREATE TABLE COURSE 
+--(
+--    COURSE_FEE INT PRIMARY KEY,
+--    COURSE_NAME VARCHAR(10)
+--);
+
+--INSERT INTO COURSE VALUES 
+--(3000, 'SQLSERVER'),
+--(4000, 'ORACLE'),
+--(8000, 'JAVA'),
+--(6000, 'PYTHON'),
+--(5000, '.NET');
+
+
+--CREATE TABLE FEE
+--(
+--    STUDENT_ID INT,
+--    COURSE_FEE INT,
+--    FOREIGN KEY(STUDENT_ID) REFERENCES STUDENT(STUDENT_ID),
+--    FOREIGN KEY(COURSE_FEE) REFERENCES COURSE(COURSE_FEE)
+--);
+
+--INSERT INTO FEE VALUES 
+--(1, 8000),  
+--(2, 4000), 
+--(3, 8000),  
+--(4, 3000),
+--(5, 4000), 
+--(6, 5000),  
+--(7, 6000),  
+--(8, 4000), 
+--(9, 5000), 
+--(10, 8000); 
+
+
+
+--CREATE TABLE STADIUM
+--(
+--    STADIUM_ID INT PRIMARY KEY,
+--    STADIUM_NAME VARCHAR(15),
+--    LOCATION VARCHAR(10),
+--    CAPACITY INT
+--);
+
+
+--INSERT INTO STADIUM VALUES
+--(1, 'EDEN GARDENS', 'KOLKATA',   66000),
+--(2, 'UPPAL',        'HYDERABAD', 55000),
+--(3, 'WANKHEDE',     'MUMBAI',    33000);
+
+
+
+--CREATE TABLE SEATCATEGORIES 
+--(
+--    CATEGORY_ID INT PRIMARY KEY,
+--    CATEGORY_NAME VARCHAR(10),
+--    PRICE INT
+--);
+
+
+--INSERT INTO SEATCATEGORIES VALUES
+--(101, 'VIP',     5000),
+--(102, 'PREMIUM', 3000),
+--(103, 'GENERAL', 1500);
+
+
+
+--CREATE TABLE SEATS 
+--(
+--    STADIUM_ID INT REFERENCES STADIUM(STADIUM_ID) ,
+--    SEAT_NUMBER VARCHAR(10),
+--    CATEGORY_ID INT REFERENCES SEATCATEGORIES(CATEGORY_ID)
+--);
+
+
+--INSERT INTO SEATS VALUES
+--(1, 'A105', 102),
+--(1, 'A110', 103),
+--(1, 'A120', 101),
+--(2, 'B101', 102),
+--(3, 'C120', 101);
+
+
+
+--CREATE TABLE EMPLOYEES1
+--(
+--    EMPID INT PRIMARY KEY,
+--    ENAME VARCHAR(10)
+--);
+
+--INSERT INTO EMPLOYEES1 VALUES
+--(101, 'SUBBARAO'),
+--(102, 'GOWTHAM'),
+--(103, 'KIRAN'),
+--(104, 'SURYA'),
+--(105, 'ANUSHKA');
+
+
+--CREATE TABLE PROJECTS
+--(
+--    PID   INT PRIMARY KEY,
+--    PNAME VARCHAR(30),
+--    EMPID INT REFERENCES EMPLOYEES1(EMPID)
+--);
+
+--INSERT INTO PROJECTS VALUES 
+--(1, 'BANKING APPLICATION', 102),
+--(2, 'PAYROLL SYSTEM', 103),
+--(3, 'ONLINE SHOPPING', NULL),
+--(4, 'HOSPITAL MANAGEMENT', NULL),
+--(5, 'SENTIMENT ANALYSIS', 101);
+
+
+SELECT top 6 S.STUDENT_NAME,C.COURSE_NAME
+FROM STUDENT S JOIN FEE F 
+ON 
+S.STUDENT_ID = F.STUDENT_ID 
+JOIN COURSE C
+ON F.COURSE_FEE = C.COURSE_FEE
+ORDER BY S.STUDENT_ID ASC
+
+--2.Write a query to display SEAT_NUMBER(use alias SEATNO),CATEGORY_NAME(use alias CATEGORYNAME)
+--  of seat in stadium EDEN GARDENS and display the output in descending order
+--  of seat number.(COGNIZANT INTERVIEW QUESTION)
+
+SELECT S.SEAT_NUMBER AS SEATNO, C.CATEGORY_NAME AS CATEGORYNAME
+FROM SEATS S JOIN SEATCATEGORIES C
+ON
+C.CATEGORY_ID = S.CATEGORY_ID
+JOIN STADIUM ST
+ON
+S.STADIUM_ID = ST.STADIUM_ID
+WHERE STADIUM_NAME = 'EDEN GARDENS'
+ORDER BY SEATNO DESC
+
+
+
+--3.Write a query to display ENAME and PNAME from EMPLOYEES1,PROJECTS tables.
+                     
+--                         (OR)
+
+--  Write a query to display employee names and the project names they are working on.
+
+SELECT E.ENAME ,P.PNAME
+FROM PROJECTS P 
+JOIN EMPLOYEES1 E
+ON
+E.EMPID = P.EMPID
+
+
+--5.Write a query to display the employee details and project details for the
+--  employee whose employee id is 102.
+
+SELECT *
+FROM EMPLOYEES1 E
+JOIN PROJECTS P
+ON
+E.EMPID = P.EMPID
+WHERE E.EMPID = 102
+
+
+--6.Write a query to display all employees and their projects from 
+--  EMPLOYEES1,PROJECTS tables.
+
+SELECT *
+FROM EMPLOYEES1 E
+JOIN PROJECTS P
+ON
+E.EMPID = P.EMPID
+
+
+--7.Write a query to display all projects and the employees assigned to them from
+--  EMPLOYEES1,PROJECTS tables.
+
+
+SELECT *
+FROM EMPLOYEES1 E
+LEFT  JOIN PROJECTS P
+ON E.EMPID = P.EMPID;
+
+--8.Write a query to display all employees and all projects from 
+--  EMPLOYEES1,PROJECTS tables.
+
+SELECT *
+FROM EMPLOYEES1 E
+FULL JOIN PROJECTS P
+ON E.EMPID = P.EMPID;
+
+SELECT * FROM EMPLOYEES1;
+SELECT * FROM PROJECTS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
